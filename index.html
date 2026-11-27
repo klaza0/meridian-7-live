@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERIDIAN//NET — NODE 7</title>
+<meta name="description" content="A fictional abandoned network. Explore secret files, archived messages and puzzles to uncover what happened to MERIDIAN-7.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23050805'/><rect x='3' y='3' width='10' height='7' fill='%2333ff66'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CRT overlays -->
+<div id="crt-scanlines" aria-hidden="true"></div>
+<div id="crt-vignette" aria-hidden="true"></div>
+<div id="crt-flicker" aria-hidden="true"></div>
+<div id="crt-scanbeam" aria-hidden="true"></div>
+
+<!-- BOOT SCREEN -->
+<div id="boot-screen">
+  <div id="crt-on"></div>
+  <pre id="boot-text"></pre>
+  <div id="boot-press" class="hidden">PRESS ANY KEY TO CONNECT<span class="cursor">&#9608;</span></div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+  <header id="topbar">
+    <span id="topbar-title">MERIDIAN//NET — NODE 7 <span id="topbar-status">GUEST SHELL</span></span>
+    <span id="topbar-buttons">
+      <button id="btn-mail" class="hbtn" title="Archived messages">[ MAIL ]</button>
+      <button id="btn-room" class="hbtn" title="Puzzle room">[ LOCKS ]</button>
+      <button id="btn-sound" class="hbtn" title="Toggle sound">[ SOUND: ON ]</button>
+      <button id="btn-theme" class="hbtn" title="Toggle phosphor color">[ GREEN ]</button>
+    </span>
+  </header>
+
+  <main id="terminal-wrap">
+    <div id="terminal"></div>
+    <div id="input-line">
+      <span id="prompt"></span>
+      <span id="typed"></span><span class="cursor" id="main-cursor">&#9608;</span>
+      <input id="hidden-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal input">
+    </div>
+  </main>
+
+  <!-- MAIL OVERLAY -->
+  <div id="mail-overlay" class="overlay hidden">
+    <div class="window">
+      <div class="window-bar"><span>NODE 7 // MESSAGE ARCHIVE</span><button class="hbtn close-mail">[ X ]</button></div>
+      <div class="window-body mail-body">
+        <div id="mail-list"></div>
+        <div id="mail-read"><div class="mail-placeholder">SELECT A MESSAGE</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUZZLE ROOM -->
+  <div id="room-overlay" class="overlay hidden">
+    <div class="window">
+      <div class="window-bar"><span>NODE 7 // CORE DOOR — THREE LOCKS ENGAGED</span><button class="hbtn close-room">[ X ]</button></div>
+      <div class="window-body room-body">
+        <div class="lock-panel" id="lock-a">
+          <div class="lock-head">LOCK I — THE WORD</div>
+          <div class="lock-desc">A crew member hid an encrypted fragment. The terminal's <b>decrypt</b> tool can open it — the logs say how far the wheel turns.</div>
+          <div class="lock-status" data-lock="a">STATUS: ENGAGED</div>
+        </div>
+        <div class="lock-panel" id="lock-b">
+          <div class="lock-head">LOCK II — THE DATE</div>
+          <div class="lock-desc">The core door code is the day the station went silent — month, then day. The archive remembers.</div>
+          <div class="lock-input-row"><input id="date-input" maxlength="4" inputmode="numeric" placeholder="MMDD"><button class="hbtn" id="date-try">[ TRY ]</button></div>
+          <div class="lock-status" data-lock="b">STATUS: ENGAGED</div>
+        </div>
+        <div class="lock-panel" id="lock-c">
+          <div class="lock-head">LOCK III — THE SONG</div>
+          <div class="lock-desc">The sequence lock listens. Watch its song, then play it back.</div>
+          <div id="simon-pads">
+            <button class="pad" data-pad="0">&#9650;</button>
+            <button class="pad" data-pad="1">&#9670;</button>
+            <button class="pad" data-pad="2">&#9679;</button>
+            <button class="pad" data-pad="3">&#9632;</button>
+          </div>
+          <div class="lock-input-row"><button class="hbtn" id="simon-start">[ LISTEN ]</button></div>
+          <div class="lock-status" data-lock="c">STATUS: ENGAGED</div>
+        </div>
+        <div id="core-door" class="hidden">
+          <div class="core-text">ALL LOCKS DISENGAGED</div>
+          <button id="open-core" class="hbtn core-btn">[ OPEN THE CORE ]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECRET ENDING -->
+  <div id="ending-overlay" class="hidden">
+    <pre id="ending-text"></pre>
+    <div id="ending-prompt" class="hidden"></div>
+  </div>
+
+  <footer id="statusbar"><span id="status-left">TTY0 — 9600 BAUD</span><span id="status-right">MERIDIAN NET 1982–1987</span></footer>
+</div>
+
+<script src="app-1.js"></script>
+<script src="app-2.js"></script>
+<script src="app-3.js"></script>
+<script src="app-4.js"></script>
+<script src="app-5.js"></script>
+<script src="app-6.js"></script>
+</body>
+</html>
